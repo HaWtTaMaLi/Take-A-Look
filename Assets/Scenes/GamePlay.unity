@@ -2289,13 +2289,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8404839703365173213}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6.09305, y: 0.5046288, z: 9.99762}
+  m_LocalRotation: {x: -0, y: 0.026666043, z: -0, w: 0.9996444}
+  m_LocalPosition: {x: -6.091995, y: 0.5046288, z: 10.037191}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5710724880505267430}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 3.056, z: 0}
 --- !u!4 &1053518534737571623
 Transform:
   m_ObjectHideFlags: 0
@@ -4193,7 +4193,7 @@ GameObject:
   - component: {fileID: 390561658031332095}
   - component: {fileID: 867439140081232704}
   - component: {fileID: 9033319245597582460}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17204,7 +17204,7 @@ GameObject:
   - component: {fileID: 6790655002547462521}
   - component: {fileID: 4166903041843923999}
   - component: {fileID: 8404839703365173214}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
