@@ -22,7 +22,11 @@ public class InputManager : ScriptableObject, InputSystem.IPlayerActions
     //OnEnable += subscribe, OnDisable -= unsubscribe
 
     //Constant checks, values that are constantly changed
-    public Vector2 Direction => _inputSystem.Player.Move.ReadValue<Vector2>();
+    public Vector2 Movement => _inputSystem.Player.Move.ReadValue<Vector2>();
+    public Vector2 Direction => _inputSystem.Player.Look.ReadValue<Vector2>();
+
+    public void OnEnable() => EnsureGameInputWasCreated();
+    public void OnDisable() => DisablePlayerInput();
 
     //Actions
     public void OnInteract(InputAction.CallbackContext context)
