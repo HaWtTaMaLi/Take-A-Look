@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerManager : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class PlayerManager : MonoBehaviour
     [Header("Referances")]
     [SerializeField] private InputManager _inputManager;
     [SerializeField] private CharacterController playerController;
+    [SerializeField] private Transform cameraPosition;
 
     [Header("Speed")]
     [SerializeField] private float walkSpeed = 3f;
@@ -17,8 +19,9 @@ public class PlayerManager : MonoBehaviour
     [SerializeField] private float playerCurrSpeed;
 
     [Header("Look")]
-    [SerializeField] private float maxLookRotation = 90f;
-    [SerializeField] private float minLookRotation = -90f;
+    [SerializeField] private float lookRotation = 30f;
+    [SerializeField] private float lookSensitivity = 0.2f;
+    [SerializeField] private float lookAngle;
 
     [Header("Forces")]
     [SerializeField] private float gravity = -9.81f;
@@ -31,8 +34,8 @@ public class PlayerManager : MonoBehaviour
 
     [Header("Bools")]
     [SerializeField] private bool isRunning;
-    [SerializeField] private bool isJumping;
-    [SerializeField] private bool isJumpRequested;
+    //[SerializeField] private bool isJumping;
+    //[SerializeField] private bool isJumpRequested;
 
     //remove serialized field if you want to access it in another script and make it public and static
 
@@ -54,6 +57,9 @@ public class PlayerManager : MonoBehaviour
 
         //get player controller
         playerController = GetComponent<CharacterController>();
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     //Subscrib
@@ -76,22 +82,31 @@ public class PlayerManager : MonoBehaviour
             (transform.right * currentMovement.x + transform.forward * currentMovement.y) 
             * playerCurrSpeed * Time.deltaTime;
 
-        if(playerController.isGrounded == true)
+        Vector2 mouseDelta = new Vector2(Mouse.current.delta.x.ReadValue(), Mouse.current.delta.y.ReadValue());
+
+        //if the player is grounded
+        if (playerController.isGrounded == true)
         {
-            isJumping = false;
+            //do gounded stuff
         }
+        //if player is not grounded
         else
         {
+            //Gravity
             velocity = velocity + (gravity * Time.deltaTime);
         }
 
+        //allpy gravity to the y axis
         playerMovement.y = velocity * Time.deltaTime;
+
+        //look rotation y
+        HandleLook(mouseDelta);
+
+        //look rotation x
+        transform.Rotate(0, mouseDelta.x * rotateSpeed, 0);
 
         //set movement to the vector3
         playerController.Move(playerMovement);
-
-        //look direction 
-        transform.Rotate(0, currentDirection.x * rotateSpeed, 0);
     }
 
     public void HandleMove(Vector2 movement)
@@ -102,7 +117,11 @@ public class PlayerManager : MonoBehaviour
 
     public void HandleLook(Vector2 lookDirection)
     {
-        //set the current direction to look direction
-        currentDirection = lookDirection;
+        
+        lookAngle = -lookDirection.y * lookSensitivity;
+        lookAngle = Mathf.Clamp(lookAngle, -lookRotation, lookRotation);
+
+        //look rotation y
+        cameraPosition.Rotate(lookAngle, 0, 0);
     }
 }
