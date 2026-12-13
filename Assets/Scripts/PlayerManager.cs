@@ -60,11 +60,13 @@ public class PlayerManager : MonoBehaviour
     public void OnEnable()
     {
         _inputManager.OnMoved += HandleMove;
+        _inputManager.OnLooked += HandleLook;
     }
     //Unsubscrib
     public void OnDisable()
     {
         _inputManager.OnMoved -= HandleMove;
+        _inputManager.OnLooked -= HandleLook;
     }
 
     public void Update()
