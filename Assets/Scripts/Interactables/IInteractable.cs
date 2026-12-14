@@ -1,4 +1,4 @@
-public interface IInteractab
+public interface IInteractabe
 {
     void InRange();
     void OutOfRange();

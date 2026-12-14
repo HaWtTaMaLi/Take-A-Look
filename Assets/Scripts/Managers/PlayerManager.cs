@@ -58,17 +58,18 @@ public class PlayerManager : MonoBehaviour
         //get player controller
         playerController = GetComponent<CharacterController>();
 
+        //lock to center and make invisible
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
-    //Subscrib
+    //Subscribe
     public void OnEnable()
     {
         _inputManager.OnMoved += HandleMove;
         _inputManager.OnLooked += HandleLook;
     }
-    //Unsubscrib
+    //Unsubscribe
     public void OnDisable()
     {
         _inputManager.OnMoved -= HandleMove;
@@ -119,6 +120,7 @@ public class PlayerManager : MonoBehaviour
     {
         
         lookAngle = -lookDirection.y * lookSensitivity;
+        //clamp not working
         lookAngle = Mathf.Clamp(lookAngle, -lookRotation, lookRotation);
 
         //look rotation y
