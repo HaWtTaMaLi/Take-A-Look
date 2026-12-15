@@ -2,15 +2,7 @@ using UnityEngine;
 
 public class TurnOneLight : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    //an array of objects "light slots" so each switch can use the same sscript in a different way
+    //also do this to the door for direction, just change the value for that specific door
+    //ofc
 }

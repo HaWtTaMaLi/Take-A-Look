@@ -4,7 +4,7 @@ using System.Collections;
 public class DoorInteraction : MonoBehaviour, IInteractabe
 {
     //
-    public float rotationAmount = -90f;
+    public float rotationAmount = 90f; //add -90 to the door you want going in the other direction
     public float rotationSpeed = 1f;
     public float forwardDirection = 0f;
 
